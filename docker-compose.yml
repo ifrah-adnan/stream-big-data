@@ -1,0 +1,20 @@
+version: "3.9"
+
+services:
+  db:
+    image: postgres:15
+    container_name: postgres_export
+    restart: always
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: testdb
+    ports:
+      - "5469:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+ 
+
+volumes:
+  pgdata:
